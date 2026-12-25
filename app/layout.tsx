@@ -32,10 +32,11 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${poppins.className} h-full antialiased`}
+      className={`${poppins.className} h-full antialiased`
+    }
     >
       <body className="min-h-full max-w-7xl mx-auto px-5 pb-20 lg:pb-0 sm:px-6 lg:px-8 flex flex-col bg-white dark:bg-[#06111F]">
-        <ThemeProvider>
+      <ThemeProvider >
           <ReduxProvider>
  <NavBar />
           {children}
@@ -46,7 +47,7 @@ export default function RootLayout({
           </ReduxProvider>
 
          
-        </ThemeProvider>
+     </ThemeProvider>
       </body>
     </html>
   );

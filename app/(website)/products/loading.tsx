@@ -1,6 +1,5 @@
 // products/loading.tsx
 import { SkeletonCard } from "@/app/shared/SkeletonCard";
-import { Skeleton } from "@/components/ui/skeleton"
 export default function Loading() {
   return (
     <section className="p-4 sm:p-6 lg:p-7">

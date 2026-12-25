@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 
 import { getAllCategories, getProducts } from "@/services/productService";
+import CategoriesCarousel from "@/components/CategoriesCarousel";
 
 export default async function Home() {
   const [{ products }, categories] = await Promise.all([
@@ -137,41 +138,7 @@ export default async function Home() {
             href="/products"
           />
 
-          <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-
-            {categories?.slice(0, 6).map((category:any) => (
-              <Link
-                key={category._id}
-                href={`/products?slug=${category.slug}`}
-                className="group"
-              >
-
-                <div className="flex h-36 items-center justify-center overflow-hidden rounded-lg border border-gray-200 bg-gray-50 transition group-hover:border-[#9adce1] dark:border-gray-700 dark:bg-[#0b1825]">
-
-                  {category.image ? (
-                    <Image
-                      src={category.image}
-                      alt={category.name}
-                      width={120}
-                      height={120}
-                      className="h-full w-full object-contain p-4 transition duration-300 group-hover:scale-105"
-                    />
-                  ) : (
-                    <div className="text-sm text-gray-400">
-                      No Image
-                    </div>
-                  )}
-
-                </div>
-
-                <p className="mt-3 text-center text-xs font-medium capitalize text-gray-700 dark:text-gray-300">
-                  {category.name}
-                </p>
-
-              </Link>
-            ))}
-
-          </div>
+          <CategoriesCarousel categories={categories} />
         </div>
       </section>
 

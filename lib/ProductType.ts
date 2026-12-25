@@ -1,4 +1,4 @@
-export interface Products {
+export interface ProductsResponse {
   success: boolean
   page: number
   limit: number

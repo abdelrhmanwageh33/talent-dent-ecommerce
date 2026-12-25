@@ -15,7 +15,7 @@ export default function NavLink() {
 
   return (
     <nav>
-      <ul className="md:flex items-start  md:items-center gap-7">
+      <ul className="hidden  md:flex items-start  md:items-center gap-7">
         {links.map((link) => {
           const isActive = pathname === link.href;
 
