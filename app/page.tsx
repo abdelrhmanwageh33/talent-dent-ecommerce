@@ -15,10 +15,15 @@ import { getAllCategories, getProducts } from "@/services/productService";
 import CategoriesCarousel from "@/components/CategoriesCarousel";
 
 export default async function Home() {
-  const [{ products }, categories] = await Promise.all([
+  const [productsResult, categoriesResult] = await Promise.allSettled([
     getProducts(1, 12),
     getAllCategories(),
   ]);
+
+  const products =
+    productsResult.status === "fulfilled" ? productsResult.value.products : [];
+  const categories =
+    categoriesResult.status === "fulfilled" ? categoriesResult.value : [];
 
   const bestSellers = products?.filter(
     (product:any) => product.active

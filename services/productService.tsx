@@ -1,6 +1,9 @@
 import { category } from "@/lib/CategoriesType";
 import { Product,  ProductsResponse } from "@/lib/ProductType";
 
+const API_BASE_URL =
+  process.env.NEXT_PUBLIC_PRODUCT_API_URL || "https://talent-dent-api.vercel.app";
+
 export async function getProducts(
   page: number = 1,
   limit: number = 12,
@@ -16,17 +19,13 @@ export async function getProducts(
   }
 
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_PRODUCT_API_URL}/api/products?${params.toString()}`
+    `${API_BASE_URL}/api/products?${params.toString()}`,
+    { cache: "no-store" }
   );
-
-console.log("STATUS:", res.status);
-  console.log("OK:", res.ok);
 
   if (!res.ok) {
     const data = await res.text();
-
     console.error("API ERROR:", data);
-
     throw new Error("Failed to fetch products");
   }
 
@@ -34,7 +33,7 @@ console.log("STATUS:", res.status);
 }
 export async function getAllCategories(): Promise<category[]> {
   const res = await fetch(
-    `${process.env.NEXT_PUBLIC_PRODUCT_API_URL}/api/categories`,
+    `${API_BASE_URL}/api/categories`,
 
     {
       cache: "no-store",
@@ -54,9 +53,9 @@ export async function getAllCategories(): Promise<category[]> {
 export async function getSpecificProduct(
   slugProduct: string
 ): Promise<{ success: boolean; product: Product }> {
-  const res = await fetch(`${process.env.NEXT_PUBLIC_PRODUCT_API_URL}/api/products/${slugProduct}`,
+  const res = await fetch(`${API_BASE_URL}/api/products/${slugProduct}`,
     {
-      cache: "force-cache"
+      cache: "no-store"
     }
   )
   if (!res.ok) {
