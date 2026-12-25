@@ -51,7 +51,9 @@ export async function getAllCategories(): Promise<category[]> {
   return res.json();
 }
 
-export async function getSpecificProduct(slugProduct: string): Promise<Product> {
+export async function getSpecificProduct(
+  slugProduct: string
+): Promise<{ success: boolean; product: Product }> {
   const res = await fetch(`${process.env.NEXT_PUBLIC_PRODUCT_API_URL}/api/products/${slugProduct}`,
     {
       cache: "force-cache"
